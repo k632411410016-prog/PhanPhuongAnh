@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phan Phương Anh — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A1D27;
+    --bg-alt: #0F2732;
+    --panel: #12303C;
+    --ink: #EDE9E0;
+    --muted: #93ACB5;
+    --accent: #C9A227;
+    --accent-soft: rgba(201,162,39,0.14);
+    --teal: #3E8E82;
+    --teal-soft: rgba(62,142,130,0.16);
+    --line: rgba(237,233,224,0.10);
+    --line-strong: rgba(237,233,224,0.22);
+    --radius: 2px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--accent); color:#0A1D27; }
+
+  .graticule{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 63px, rgba(237,233,224,0.035) 64px),
+      repeating-linear-gradient(90deg, transparent 0, transparent 63px, rgba(237,233,224,0.035) 64px);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 20%, black 10%, transparent 75%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,29,39,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:700; font-size:20px;
+    letter-spacing:.02em;
+  }
+  .logo span{ color:var(--ink); }
+  .navlinks{ display:flex; gap:36px; font-size:14px; }
+  .navlinks a{
+    color:var(--muted); position:relative; padding:4px 0;
+    transition:color .25s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{ color:var(--ink); }
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--accent); transition:width .3s ease;
+  }
+  .navlinks a:hover::after, .navlinks a:focus-visible::after{ width:100%; }
+  .navtoggle{ display:none; }
+
+  .hero{
+    padding:110px 0 0;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.4fr .9fr; gap:60px; align-items:end;
+    padding-bottom:64px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(42px, 6.6vw, 84px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:18px 0 22px;
+  }
+  .hero p.lede{
+    color:var(--muted);
+    font-size:18px;
+    max-width:52ch;
+    margin-bottom:34px;
+  }
+  .hero-meta{
+    display:flex; flex-direction:column; gap:14px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--muted);
+    border-left:1px solid var(--line-strong); padding-left:22px;
+  }
+  .hero-meta b{ color:var(--ink); font-weight:600; display:block; font-size:15px; margin-bottom:2px; font-family:'IBM Plex Sans',sans-serif;}
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 26px; font-size:14px; font-weight:600;
+    border-radius:var(--radius); transition:all .25s ease;
+    font-family:'IBM Plex Sans', sans-serif;
+  }
+  .btn-primary{ background:var(--accent); color:#0A1D27; }
+  .btn-primary:hover{ background:#e0b62d; transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--line-strong); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+
+  .ticker{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--bg-alt);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:scroll-left 32s linear infinite;
+    padding:15px 0;
+  }
+  .ticker-track span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    padding:0 28px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .ticker-track span b{ color:var(--accent); font-weight:600; }
+  .ticker-track span i{ color:var(--teal); font-style:normal; }
+  @keyframes scroll-left{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation:none; }
+  }
+
+  section{ padding:104px 0; position:relative; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{ margin-bottom:56px; max-width:60ch; }
+  .section-head h2{
+    font-family:'Fraunces', serif; font-weight:700; font-size:clamp(28px,3.4vw,40px);
+    margin-top:10px;
+  }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .edu-card{
+    display:grid; grid-template-columns:auto 1fr; gap:40px;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:44px;
+  }
+  .edu-badge{
+    font-family:'Fraunces', serif; font-weight:900; font-size:54px; color:var(--accent);
+    line-height:1; white-space:nowrap;
+  }
+  .edu-badge small{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.14em;
+    color:var(--muted); font-weight:400; margin-top:8px; text-transform:uppercase;
+  }
+  .edu-body h3{ font-family:'Fraunces', serif; font-size:24px; font-weight:600; margin-bottom:4px; }
+  .edu-body .status{ color:var(--teal); font-size:14px; font-family:'IBM Plex Mono', monospace; margin-bottom:16px; display:block;}
+  .edu-body p{ color:var(--muted); max-width:64ch; margin-bottom:22px; }
+  .gpa-strip{
+    display:inline-flex; align-items:center; gap:12px;
+    border:1px solid var(--accent-soft); background:var(--accent-soft);
+    padding:10px 18px; border-radius:var(--radius);
+  }
+  .gpa-strip .num{ font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:20px; color:var(--accent); }
+  .gpa-strip .lbl{ font-size:13px; color:var(--muted); }
+
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .skill-col h3{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .skill-item{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .skill-item:last-child{ border-bottom:none; }
+  .skill-tag{
+    margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    color:var(--accent); border:1px solid var(--accent-soft); padding:3px 9px; border-radius:var(--radius);
+    white-space:nowrap;
+  }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); flex-shrink:0; }
+
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--accent), var(--teal));
+  }
+  .tl-item{ position:relative; padding-bottom:48px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-36px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-item h3{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin-bottom:6px; }
+  .tl-meta{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px; display:block;
+  }
+  .tl-item p{ color:var(--muted); max-width:66ch; }
+
+  .contact-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .contact-card{
+    background:var(--bg); padding:32px 26px;
+    transition:background .25s ease;
+  }
+  .contact-card:hover{ background:var(--panel); }
+  .contact-card .ic{ font-size:22px; margin-bottom:16px; display:block; }
+  .contact-card .k{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; display:block;}
+  .contact-card .v{ font-size:15px; font-weight:500; word-break:break-word; }
+  .contact-foot{ margin-top:44px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .btn-lg{ padding:16px 34px; font-size:15px; }
+
+  footer{ padding:36px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  footer p{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); letter-spacing:.04em; }
+
+  @media (max-width: 860px){
+    .navlinks{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; gap:32px; }
+    .hero-meta{ border-left:none; border-top:1px solid var(--line-strong); padding-left:0; padding-top:20px; flex-direction:row; flex-wrap:wrap; gap:24px; }
+    .edu-card{ grid-template-columns:1fr; gap:20px; padding:30px; }
+    .skills-grid{ grid-template-columns:1fr; gap:44px; }
+    .contact-grid{ grid-template-columns:1fr 1fr; }
+    section{ padding:72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="graticule"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">P.<span>PHƯƠNG ANH</span></div>
+    <div class="navlinks">
+      <a href="#hero">Giới thiệu</a>
+      <a href="#education">Học vấn</a>
+      <a href="#skills">Năng lực</a>
+      <a href="#activities">Hoạt động</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero" style="border-bottom:none; padding-bottom:0;">
+    <div class="wrap">
+      <div class="hero-grid reveal">
+        <div>
+          <span class="eyebrow">✦ Sẵn sàng cho cơ hội mới</span>
+          <h1>Phan<br>Phương Anh</h1>
+          <p class="lede">Sinh viên năm 2, chuyên ngành Kinh tế quốc tế tại Trường Đại học Ngoại thương. Quan tâm đến kinh tế toàn cầu và phân tích dữ liệu, và không ngừng rèn luyện để phát triển năng lực một cách toàn diện.</p>
+          <div class="cta-row">
+            <a href="#contact" class="btn btn-primary">Liên hệ ngay ✉️</a>
+            <a href="#skills" class="btn btn-ghost">Xem năng lực</a>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div><b>Năm 2</b>Kinh tế quốc tế</div>
+          <div><b>Ngoại thương</b>Trường Đại học Ngoại thương</div>
+          <div><b>GPA 3.7 / 4.0</b>Điểm tích lũy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <span><b>GPA 3.7/4.0</b> điểm tích lũy</span>
+        <span><i>·</i> Kinh tế quốc tế <i>·</i></span>
+        <span>Năm 2 <b>FTU</b></span>
+        <span><i>·</i> Ban Tổ chức <b>CTE FTU</b> <i>·</i></span>
+        <span>Phân tích dữ liệu · SQL & Python</span>
+        <span><i>·</i> Tiếng Anh giao tiếp & học thuật <i>·</i></span>
+        <span><b>GPA 3.7/4.0</b> điểm tích lũy</span>
+        <span><i>·</i> Kinh tế quốc tế <i>·</i></span>
+        <span>Năm 2 <b>FTU</b></span>
+        <span><i>·</i> Ban Tổ chức <b>CTE FTU</b> <i>·</i></span>
+        <span>Phân tích dữ liệu · SQL & Python</span>
+        <span><i>·</i> Tiếng Anh giao tiếp & học thuật <i>·</i></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Học vấn</span>
+        <h2>Quá trình học tập</h2>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-badge">02<small>Năm học</small></div>
+        <div class="edu-body">
+          <h3>Trường Đại học Ngoại thương</h3>
+          <span class="status">Chuyên ngành Kinh tế quốc tế · Đang theo học</span>
+          <p>Chương trình trang bị kiến thức nền tảng về kinh tế, thương mại và tài chính quốc tế, đồng thời phát triển khả năng phân tích số liệu, đánh giá chính sách và dự báo xu hướng thị trường trong bối cảnh hội nhập toàn cầu. Bên cạnh đó, chương trình còn chú trọng rèn luyện kỹ năng nghiên cứu, ngoại ngữ và làm việc trong môi trường quốc tế — nền tảng cho các định hướng nghề nghiệp trong lĩnh vực phân tích thị trường, xuất nhập khẩu, logistics, tài chính hoặc nghiên cứu kinh tế.</p>
+          <div class="gpa-strip">
+            <span class="num">3.7/4.0</span>
+            <span class="lbl">Điểm trung bình tích lũy (GPA)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Năng lực</span>
+        <h2>Thế mạnh của Phương Anh</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-col">
+          <h3>💻 Kỹ năng chuyên môn</h3>
+          <div class="skill-item"><span class="dot"></span>Tin học văn phòng (Word, Excel, PowerPoint)<span class="skill-tag">MOS</span></div>
+          <div class="skill-item"><span class="dot"></span>Phân tích dữ liệu cơ bản với SQL và Python</div>
+          <div class="skill-item"><span class="dot"></span>Tiếng Anh giao tiếp và học thuật</div>
+          <div class="skill-item"><span class="dot"></span>Nghiên cứu và tổng hợp báo cáo kinh tế</div>
+        </div>
+        <div class="skill-col">
+          <h3>✨ Kỹ năng mềm & ưu điểm</h3>
+          <div class="skill-item"><span class="dot"></span>Giao tiếp tốt, khả năng thích nghi cao</div>
+          <div class="skill-item"><span class="dot"></span>Kỷ luật và tinh thần trách nhiệm trong công việc</div>
+          <div class="skill-item"><span class="dot"></span>Quản lý thời gian, cân bằng học tập và hoạt động</div>
+          <div class="skill-item"><span class="dot"></span>Làm việc nhóm và điều phối dự án quy mô nhỏ</div>
+          <div class="skill-item"><span class="dot"></span>Tư duy phân tích logic, giải quyết vấn đề</div>
+          <div class="skill-item"><span class="dot"></span>Chủ động tìm tòi kiến thức và công cụ mới</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Hoạt động ngoại khóa</span>
+        <h2>Đóng góp cho cộng đồng</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="tl-meta">CLB Khoa học Công nghệ trong Kinh tế và Kinh doanh — CTE FTU</span>
+          <h3>Thành viên Ban Tổ chức</h3>
+          <p>Tham gia Ban Tổ chức CLB Khoa học Công nghệ trong Kinh tế và Kinh doanh (CTE FTU), đóng góp vào việc lên kế hoạch, triển khai và điều phối các hoạt động, sự kiện của câu lạc bộ nhằm lan tỏa tinh thần ứng dụng công nghệ trong lĩnh vực kinh tế và kinh doanh tới sinh viên.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-meta">CLB Đội Máu Ngoại Thương</span>
+          <h3>Tình nguyện viên điều phối</h3>
+          <p>Đồng hành cùng CLB Đội Máu Ngoại Thương với vai trò tình nguyện viên điều phối, hỗ trợ truyền thông và vận động sinh viên tham gia hiến máu nhân đạo, đồng thời phụ trách kiểm tra thông tin và công tác hậu cần cho chương trình "Happy Day XVI".</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-meta">Lễ trao bằng tốt nghiệp năm 2025</span>
+          <h3>Tình nguyện viên điều phối</h3>
+          <p>Hỗ trợ tổ chức Lễ trao bằng tốt nghiệp năm 2025 trong vai trò tình nguyện viên điều phối — phụ trách hướng dẫn di chuyển, sắp xếp chỗ ngồi, hỗ trợ lễ tân và giữ trật tự để buổi lễ diễn ra suôn sẻ, trang trọng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Liên hệ</span>
+        <h2>Kết nối với Phương Anh</h2>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <span class="ic">📞</span>
+          <span class="k">Điện thoại</span>
+          <span class="v">0395 550 628</span>
+        </div>
+        <div class="contact-card">
+          <span class="ic">✉️</span>
+          <span class="k">Email</span>
+          <span class="v">fuonganhwww@gmail.com</span>
+        </div>
+        <div class="contact-card">
+          <span class="ic">📍</span>
+          <span class="k">Địa chỉ</span>
+          <span class="v">Phường Láng, Hà Nội</span>
+        </div>
+        <div class="contact-card">
+          <span class="ic">🌐</span>
+          <span class="k">Mạng xã hội</span>
+          <span class="v">Phan Phuong Anh</span>
+        </div>
+      </div>
+      <div class="contact-foot reveal">
+        <p style="color:var(--muted); max-width:48ch; font-size:14px;">Luôn sẵn sàng lắng nghe những cơ hội học tập, thực tập và hợp tác mới.</p>
+        <a href="mailto:fuonganhwww@gmail.com" class="btn btn-primary btn-lg">Gửi tin nhắn 🚀</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>PHAN PHƯƠNG ANH © 2026. ALL RIGHTS RESERVED.</p>
+    <p>KINH TẾ QUỐC TẾ · FTU</p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
